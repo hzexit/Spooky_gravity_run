@@ -17,7 +17,6 @@ class Candy extends PositionComponent with HasGameReference<GravityGame> {
   void update(double dt) {
     position.x -= game.scrollSpeed * dt;
 
-    // แม่เหล็ก: ดูดขนมที่อยู่ในรัศมีเข้าหาตัวละคร
     if (game.magnetTime > 0 && game.isPlaying && !game.isGameOver) {
       final to = game.player.position - position;
       final dist = to.length;
@@ -33,7 +32,7 @@ class Candy extends PositionComponent with HasGameReference<GravityGame> {
   void render(Canvas canvas) {
     final w = size.x, h = size.y;
     final c = Offset(w / 2, h / 2);
-    final r = w * 0.27; // รัศมีเม็ดลูกอมตรงกลาง
+    final r = w * 0.27;
 
     const pink = Color(0xFFFF4F9A);
     const wrap = Color(0xFFFFB3D1);
@@ -47,7 +46,6 @@ class Candy extends PositionComponent with HasGameReference<GravityGame> {
       ..strokeJoin = StrokeJoin.round
       ..color = outline;
 
-    // ปลายห่อกระดาษซ้าย-ขวา
     for (final dir in [-1.0, 1.0]) {
       final baseX = c.dx + dir * r * 0.8;
       final tipX = c.dx + dir * w * 0.47;
@@ -58,7 +56,6 @@ class Candy extends PositionComponent with HasGameReference<GravityGame> {
         ..close();
       canvas.drawPath(wing, fill..color = wrap);
       canvas.drawPath(wing, line);
-      // รอยพับ
       line.strokeWidth = 1.2;
       canvas.drawLine(
         Offset(c.dx + dir * (r + w * 0.07), c.dy - h * 0.07),
@@ -68,7 +65,6 @@ class Candy extends PositionComponent with HasGameReference<GravityGame> {
       line.strokeWidth = 1.8;
     }
 
-    // เม็ดลูกอมลายทางเฉียง
     canvas.drawCircle(c, r, fill..color = pink);
     canvas.save();
     canvas.clipPath(Path()..addOval(Rect.fromCircle(center: c, radius: r)));
@@ -86,7 +82,6 @@ class Candy extends PositionComponent with HasGameReference<GravityGame> {
     canvas.restore();
     canvas.drawCircle(c, r, line);
 
-    // จุดเงาสะท้อน
     canvas.drawCircle(
       Offset(c.dx - r * 0.35, c.dy - r * 0.4),
       r * 0.16,
@@ -113,7 +108,7 @@ class PowerUp extends PositionComponent with HasGameReference<GravityGame> {
   void update(double dt) {
     position.x -= game.scrollSpeed * dt;
     _t += dt;
-    scale = Vector2.all(1 + 0.08 * sin(_t * 6)); // เต้นตุบๆ ให้สะดุดตา
+    scale = Vector2.all(1 + 0.08 * sin(_t * 6));
     if (position.x < -size.x) removeFromParent();
   }
 

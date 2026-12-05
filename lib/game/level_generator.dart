@@ -9,9 +9,9 @@ import 'player.dart';
 class LevelGenerator {
   final GravityGame game;
   final _rng = Random();
-  double nextChunkX = 0; // ตำแหน่ง x บนจอที่ chunk ถัดไปจะเริ่ม
+  double nextChunkX = 0;
   Chunk? _last;
-  int _sincePowerUp = 0; // จำนวน chunk นับจากไอเทมล่าสุด
+  int _sincePowerUp = 0;
 
   LevelGenerator(this.game);
 
@@ -31,7 +31,6 @@ class LevelGenerator {
     }
   }
 
-  // เลือก chunk ตามระยะทาง: ยิ่งไกล ยิ่งสุ่มจากกลุ่มที่ยากขึ้น
   Chunk _pick(double distance) {
     final r = _rng.nextDouble();
     final List<Chunk> pool;
@@ -50,11 +49,10 @@ class LevelGenerator {
     return c;
   }
 
-  // วางไอเทมตรงช่องว่าง (padding) ต้นแต่ละ chunk ซึ่งว่างเสมอ จึงไม่ทับหนาม
   void _maybeSpawnPowerUp(double startX, double distance) {
     _sincePowerUp++;
-    if (distance < 60) return; // ช่วงเริ่มเกมยังไม่ให้
-    if (_sincePowerUp < 3) return; // ห่างกันอย่างน้อย 3 chunk
+    if (distance < 60) return;
+    if (_sincePowerUp < 3) return;
     if (_rng.nextDouble() > 0.4) return;
 
     _sincePowerUp = 0;

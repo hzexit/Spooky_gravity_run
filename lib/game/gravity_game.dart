@@ -23,23 +23,22 @@ class GravityGame extends FlameGame
 
   static const double baseSpeed = 220;
   static const double maxSpeed = 540;
-  static const double speedGain = 0.26; // ความเร็วที่เพิ่มต่อ 1 เมตร
-  static const double magnetRadius = 260; // รัศมีดูดขนม (px)
-  static const double magnetDuration = 8; // วินาที
+  static const double speedGain = 0.26;
+  static const double magnetRadius = 260;
+  static const double magnetDuration = 8;
 
   double scrollSpeed = baseSpeed;
-  double distance = 0; // หน่วยเมตร
+  double distance = 0;
   int candies = 0;
-  bool isPlaying = false; // false = อยู่หน้าเมนู
+  bool isPlaying = false;
   bool isGameOver = false;
   bool isNewBest = false;
   final best = ValueNotifier<int>(0);
   SkinDef currentSkin = skins.first;
 
-  // power-up
   bool shieldActive = false;
   double magnetTime = 0;
-  double invincibleTime = 0; // กันชนซ้ำหลังโล่แตก
+  double invincibleTime = 0;
 
   @override
   Future<void> onLoad() async {
@@ -155,7 +154,6 @@ class GravityGame extends FlameGame
     AudioManager.instance.play(AudioManager.item);
   }
 
-  /// ชนหนาม: ถ้ามีโล่ โล่แตกแทนและหนามหาย ถ้าไม่มีก็จบเกม
   void hitSpike(Spike spike) {
     if (invincibleTime > 0) return;
     if (shieldActive) {
@@ -193,7 +191,6 @@ class GravityGame extends FlameGame
     overlays.add('gameOver');
   }
 
-  // เริ่มเล่น (จากเมนู หรือกด PLAY AGAIN)
   void startGame() {
     overlays.remove('menu');
     overlays.remove('gameOver');
@@ -204,7 +201,6 @@ class GravityGame extends FlameGame
     AudioManager.instance.startBgm();
   }
 
-  // กลับหน้าเมนู
   void backToMenu() {
     overlays.remove('gameOver');
     overlays.remove('pause');
@@ -215,7 +211,6 @@ class GravityGame extends FlameGame
     AudioManager.instance.stopBgm();
   }
 
-  // หยุดเกมชั่วคราว
   void pauseGame() {
     if (!isPlaying || isGameOver) return;
     pauseEngine();

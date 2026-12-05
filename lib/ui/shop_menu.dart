@@ -77,7 +77,7 @@ class _ShopMenuState extends State<ShopMenu> {
       setState(() => _msg = 'Not enough candy');
       return;
     }
-    await _equip(s); // ซื้อแล้วใส่ให้เลย
+    await _equip(s); 
     await _load();
     if (mounted) setState(() => _msg = 'Bought ${s.name}!');
   }

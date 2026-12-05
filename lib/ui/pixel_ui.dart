@@ -27,7 +27,6 @@ TextStyle pxStyle({
   );
 }
 
-/// พื้นหลังมืดโปร่งทับเกม + ให้ Text มี Material ครอบ
 class PixelScreen extends StatelessWidget {
   const PixelScreen({super.key, required this.child, this.dim = 0.55});
   final Widget child;
@@ -46,7 +45,6 @@ class PixelScreen extends StatelessWidget {
   }
 }
 
-/// กรอบใหญ่ มุมบาก มีเม็ดทองที่มุม
 class PixelPanel extends StatelessWidget {
   const PixelPanel({
     super.key,
@@ -55,7 +53,7 @@ class PixelPanel extends StatelessWidget {
     this.padding = const EdgeInsets.fromLTRB(24, 22, 24, 20),
   });
   final Widget child;
-  final double? width; // null = ขยายเต็มพื้นที่ที่ให้
+  final double? width; 
   final EdgeInsets padding;
 
   @override
@@ -77,7 +75,6 @@ class PixelPanel extends StatelessWidget {
   }
 }
 
-/// ป้ายหัวข้อสีแดง
 class PixelBanner extends StatelessWidget {
   const PixelBanner(
     this.text, {
@@ -112,7 +109,6 @@ class PixelBanner extends StatelessWidget {
   }
 }
 
-/// การ์ดเล็ก (ช่องสถิติ / การ์ดสกิน)
 class PixelCard extends StatelessWidget {
   const PixelCard({
     super.key,
@@ -148,7 +144,7 @@ class PixelButton extends StatefulWidget {
   const PixelButton({
     super.key,
     required this.label,
-    required this.onTap, // null = ปุ่มกดไม่ได้
+    required this.onTap, 
     this.tone = PxTone.grey,
     this.big = false,
     this.compact = false,
@@ -251,7 +247,6 @@ class _PixelButtonState extends State<PixelButton> {
   }
 }
 
-/// สี่เหลี่ยมมุมบากแบบพิกเซล: ขอบ + พื้น + ขอบสว่างบน/เงาล่าง (+ เม็ดทองที่มุม)
 class PixelPainter extends CustomPainter {
   const PixelPainter({
     required this.fill,

@@ -25,7 +25,6 @@ class GameOverMenu extends StatelessWidget {
                   style: pxStyle(size: 30, spacing: 1, shadow: const Color(0xFF000000)),
                 ),
                 const SizedBox(height: 8),
-                // สถิติสูงสุด หรือป้าย NEW BEST
                 Text(
                   game.isNewBest ? 'NEW BEST!' : 'BEST: ${game.best.value} m',
                   style: pxStyle(

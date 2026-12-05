@@ -10,7 +10,7 @@ class MainMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return PixelScreen(
-      dim: 0, // ให้เห็นฉากพิกเซลของเกมด้านหลังเต็มๆ
+      dim: 0, 
       child: Stack(
         children: [
           Positioned.fill(

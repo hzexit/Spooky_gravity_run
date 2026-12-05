@@ -4,8 +4,6 @@ import 'package:flame/components.dart';
 import 'package:flame/game.dart';
 import 'gravity_game.dart';
 
-/// พื้นหลังพิกเซลอาร์ตธีมฮาโลวีน วาดด้วยโค้ดล้วน ไม่ใช้รูป
-/// ใช้ชื่อคลาสเดิม ScrollingLines เพื่อไม่ต้องแก้ gravity_game.dart
 class ScrollingLines extends Component {
   ScrollingLines() : super(priority: -100);
 
@@ -17,7 +15,7 @@ class ScrollingLines extends Component {
   @override
   void update(double dt) {
     final g = findGame();
-    var speed = 40.0; // หน้าเมนู: เลื่อนช้าๆ
+    var speed = 40.0;
     if (g is GravityGame && g.isPlaying) speed = g.scrollSpeed;
     _offFar += speed * 0.08 * dt;
     _offMid += speed * 0.25 * dt;
@@ -37,7 +35,7 @@ class ScrollingLines extends Component {
   }
 
   void _tile(Canvas c, Picture pic, double off) {
-    final o = ((off % _tileW) / _ps).floor() * _ps; // snap ให้เลื่อนทีละพิกเซล
+    final o = ((off % _tileW) / _ps).floor() * _ps;
     c.save();
     c.translate(-o, 0);
     c.drawPicture(pic);
@@ -61,7 +59,6 @@ class ScrollingLines extends Component {
     _tileW = cols * _ps;
     final ground = (rows * 0.82).round();
 
-    // ---------- ฟ้า + พระจันทร์เลือด + พื้น (ไม่เลื่อน) ----------
     _rnd = Random(7);
     _sky = _record((p) {
       const top = Color(0xFF0B0208);
@@ -73,14 +70,12 @@ class ScrollingLines extends Component {
         final t = pow(i / (bands - 1), 1.4).toDouble();
         p.rect(0, y0, cols, y1 - y0 + 1, Color.lerp(top, hor, t)!);
       }
-      // ดาว
       for (var i = 0; i < 45; i++) {
         final x = _rnd.nextInt(cols);
         final y = _rnd.nextInt((ground * 0.55).round());
         p.cell(x, y,
             _rnd.nextBool() ? const Color(0xFFFFC9C9) : const Color(0xFFFF8A8A));
       }
-      // พระจันทร์
       final cx = (cols * 0.72).round();
       final cy = (rows * 0.28).round();
       final r = (min(cols, rows) * 0.14).round().clamp(8, 16);
@@ -91,7 +86,6 @@ class ScrollingLines extends Component {
       p.disc(cx + r ~/ 3, cy + r ~/ 4, 3, const Color(0xFF9E1A1A));
       p.disc(cx - r ~/ 2, cy + r ~/ 3, 2, const Color(0xFF9E1A1A));
       p.disc(cx + r ~/ 5, cy - r ~/ 2, 2, const Color(0xFF9E1A1A));
-      // เมฆบังพระจันทร์
       for (var i = 0; i < 5; i++) {
         final x = _rnd.nextInt(cols);
         final y = 4 + _rnd.nextInt((ground * 0.45).round());
@@ -101,7 +95,6 @@ class ScrollingLines extends Component {
         p.rect(x + 4, y - 1, cw - 10, 1, c);
         p.rect(x + 8, y + 2, cw - 16, 1, c);
       }
-      // พื้น
       p.rect(0, ground, cols, rows - ground + 1, const Color(0xFF12040A));
       p.rect(0, ground, cols, 1, const Color(0xFF2A0A14));
       for (var x = 0; x < cols; x += 2) {
@@ -111,7 +104,6 @@ class ScrollingLines extends Component {
       }
     });
 
-    // ---------- ต้นไม้แห้ง (ไกล เลื่อนช้า) ----------
     _rnd = Random(21);
     _far = _record((p) {
       final n = cols ~/ 26;
@@ -122,7 +114,6 @@ class ScrollingLines extends Component {
       }
     });
 
-    // ---------- หลุมศพ + ฟักทอง (ใกล้ขึ้น) ----------
     _rnd = Random(33);
     _mid = _record((p) {
       final n = cols ~/ 16;
@@ -142,7 +133,6 @@ class ScrollingLines extends Component {
       }
     });
 
-    // ---------- หมอก ----------
     _rnd = Random(55);
     _fog = _record((p) {
       for (var i = 0; i < 10; i++) {
@@ -157,7 +147,7 @@ class ScrollingLines extends Component {
 
   void _tree(_Pen p, int x, int base, int h, Color c) {
     p.rect(x, base - h, 2, h, c);
-    p.rect(x - 1, base - 3, 4, 3, c); // โคนต้น
+    p.rect(x - 1, base - 3, 4, 3, c);
     for (var k = 0; k < 4; k++) {
       final y = base - (h * (0.35 + 0.15 * k)).round();
       final dir = k.isEven ? -1 : 1;
@@ -172,7 +162,7 @@ class ScrollingLines extends Component {
         p.cell(fx, y - len ~/ 4 - j, c);
       }
     }
-    p.rect(x, base - h - 3, 1, 3, c); // ยอด
+    p.rect(x, base - h - 3, 1, 3, c);
   }
 
   void _grave(_Pen p, int x, int base, {bool cross = false, int h = 8}) {
@@ -186,7 +176,7 @@ class ScrollingLines extends Component {
       p.rect(x, base - h + 1, 7, h - 1, c);
       p.rect(x + 1, base - h, 5, 1, c);
       p.rect(x + 1, base - h + 1, 1, h - 2, hi);
-      p.rect(x + 3, base - h + 3, 1, 2, const Color(0xFF14050B)); // รอยแตก
+      p.rect(x + 3, base - h + 3, 1, 2, const Color(0xFF14050B));
     }
   }
 
@@ -198,10 +188,10 @@ class ScrollingLines extends Component {
     p.rect(x + 1, base - 5, 6, 1, body);
     p.rect(x + 1, base, 6, 1, dark);
     p.rect(x + 3, base - 4, 1, 4, dark);
-    p.rect(x + 3, base - 7, 2, 2, const Color(0xFF2E3A12)); // ก้าน
-    p.cell(x + 1, base - 4, glow); // ตา
+    p.rect(x + 3, base - 7, 2, 2, const Color(0xFF2E3A12));
+    p.cell(x + 1, base - 4, glow);
     p.cell(x + 6, base - 4, glow);
-    p.rect(x + 2, base - 2, 4, 1, glow); // ปาก
+    p.rect(x + 2, base - 2, 4, 1, glow);
   }
 }
 

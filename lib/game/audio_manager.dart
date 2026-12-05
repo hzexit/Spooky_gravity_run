@@ -19,7 +19,7 @@ class AudioManager {
   bool _bgmWanted = false;
   bool _inited = false;
 
-  // พูลเสียงขนม: เล่นซ้อนกันได้หลายอันพร้อมกัน
+
   AudioPool? _candyPool;
 
   Future<void> init() async {
@@ -56,7 +56,7 @@ class AudioManager {
     }
   }
 
-  // ---------- เสียงเอฟเฟกต์ ----------
+
   void play(String file) {
     if (!soundOn.value) return;
     if (file == candy && _candyPool != null) {
@@ -82,7 +82,6 @@ class AudioManager {
     }
   }
 
-  // ---------- เพลงพื้นหลัง ----------
   void startBgm() {
     _bgmWanted = true;
     if (soundOn.value) _bgmPlay();

@@ -25,7 +25,7 @@ class StatsSummary {
   final int bestScore;
   final int totalDistance;
   final int totalCandies;
-  final int balance; // ขนมที่ใช้ซื้อสกินได้
+  final int balance; 
   final List<RunRecord> recent;
 
   StatsSummary({
@@ -99,9 +99,7 @@ class DbHelper {
     ''');
   }
 
-  // ---------------- ประวัติการเล่น ----------------
 
-  /// บันทึกผลหนึ่งรอบ และเพิ่มขนมเข้ายอดสะสม
   Future<void> insertRun({required int distance, required int candies}) async {
     final d = await db;
     final score = distance + candies * 10;
@@ -166,7 +164,6 @@ class DbHelper {
     );
   }
 
-  // ---------------- ร้านสกิน ----------------
 
   Future<int> getBalance() async {
     final d = await db;
@@ -178,7 +175,6 @@ class DbHelper {
     return rows.isEmpty ? 0 : (rows.first['value'] as num).toInt();
   }
 
-  /// สกินที่เป็นเจ้าของ (classic ได้ฟรีเสมอ)
   Future<Set<String>> getOwnedSkins() async {
     final d = await db;
     final rows = await d.query('owned_skins');
@@ -195,7 +191,6 @@ class DbHelper {
     return rows.isEmpty ? 'classic' : rows.first['id'] as String;
   }
 
-  /// ซื้อสกิน คืน true ถ้าสำเร็จ (ขนมพอและยังไม่เคยซื้อ)
   Future<bool> buySkin(String id, int price) async {
     final d = await db;
     return d.transaction<bool>((txn) async {
@@ -224,7 +219,6 @@ class DbHelper {
     });
   }
 
-  /// เลือกสกินที่ใช้ ('classic' = ไม่มีแถวไหนถูกเลือก)
   Future<void> selectSkin(String id) async {
     final d = await db;
     await d.transaction((txn) async {

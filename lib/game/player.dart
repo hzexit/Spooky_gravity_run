@@ -10,10 +10,10 @@ import 'audio_manager.dart';
 class Player extends PositionComponent
     with HasGameReference<GravityGame>, CollisionCallbacks {
   static const double gravity = 3000;
-  static const double flipKick = 600; // ความเร็วทันทีที่กดสลับ
-  static const double margin = 40; // ระยะห่างจากขอบบน/ล่าง
+  static const double flipKick = 600;
+  static const double margin = 40;
   double vy = 0;
-  int dir = 1; // 1 = ตกลงพื้น, -1 = ตกขึ้นเพดาน
+  int dir = 1;
 
   Player() : super(size: Vector2.all(48), anchor: Anchor.center);
 
@@ -24,10 +24,10 @@ class Player extends PositionComponent
   }
 
   void flip() {
-  dir = -dir;
-  vy = dir * flipKick;
-  AudioManager.instance.play(AudioManager.flip);
-}
+    dir = -dir;
+    vy = dir * flipKick;
+    AudioManager.instance.play(AudioManager.flip);
+  }
 
   void reset() {
     dir = 1;
@@ -71,7 +71,6 @@ class Player extends PositionComponent
   void render(Canvas canvas) {
     final center = Offset(size.x / 2, size.y / 2);
 
-    // วงแม่เหล็กจางๆ
     if (game.magnetTime > 0) {
       canvas.drawCircle(
         center,
@@ -81,7 +80,6 @@ class Player extends PositionComponent
     }
 
     canvas.save();
-    // อยู่บนเพดาน = พลิกหัวกลับ
     if (dir == -1) {
       canvas.translate(0, size.y);
       canvas.scale(1, -1);
@@ -89,7 +87,6 @@ class Player extends PositionComponent
     paintSkin(canvas, size.x, size.y, game.currentSkin);
     canvas.restore();
 
-    // วงโล่
     if (game.shieldActive) {
       canvas.drawCircle(
         center,

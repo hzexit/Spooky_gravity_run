@@ -55,7 +55,6 @@ Paint _stroke(int argb, double width) => Paint()
   ..strokeWidth = width
   ..strokeCap = StrokeCap.round;
 
-/// วาดสกินลงในกรอบ w x h (ตำแหน่ง 0,0 มุมบนซ้าย)
 void paintSkin(Canvas c, double w, double h, SkinDef skin) {
   switch (skin.shape) {
     case SkinShape.classic:
@@ -131,7 +130,6 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
         wing,
       );
       c.drawCircle(Offset(w / 2, h * 0.55), w * 0.3, _fill(0xFF7B1FA2));
-      // หู
       c.drawPath(
         Path()
           ..moveTo(w * 0.28, h * 0.4)
@@ -158,14 +156,13 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
             Rect.fromLTWH(0, 0, w, h), Radius.circular(w * 0.12)),
         _fill(0xFF7CB342),
       );
-      c.drawRect(Rect.fromLTWH(0, 0, w, h * 0.18), _fill(0xFF33691E)); // ผม
+      c.drawRect(Rect.fromLTWH(0, 0, w, h * 0.18), _fill(0xFF33691E));
       c.drawCircle(Offset(w * 0.3, h * 0.45), w * 0.11, _fill(0xFFFFFFFF));
       c.drawCircle(Offset(w * 0.3, h * 0.45), w * 0.05, _fill(0xFF212121));
       c.drawCircle(Offset(w * 0.7, h * 0.45), w * 0.07, _fill(0xFFFFFFFF));
       c.drawCircle(Offset(w * 0.7, h * 0.45), w * 0.035, _fill(0xFF212121));
       c.drawRect(Rect.fromLTWH(w * 0.25, h * 0.7, w * 0.5, h * 0.07),
           _fill(0xFF1B5E20));
-      // รอยเย็บ
       for (var i = 0; i < 4; i++) {
         c.drawRect(
           Rect.fromLTWH(w * (0.3 + i * 0.12), h * 0.66, w * 0.03, h * 0.15),
@@ -174,7 +171,6 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
       }
       break;
 
-    // ---------------- แม่มด ----------------
     case SkinShape.witch:
       c.drawRect(Rect.fromLTWH(w * 0.1, h * 0.36, w * 0.8, h * 0.64),
           _fill(0xFF8BC34A));
@@ -210,7 +206,6 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
           _fill(0xFF33691E));
       break;
 
-    // ---------------- มัมมี่ ----------------
     case SkinShape.mummy:
       c.drawRRect(
         RRect.fromRectAndRadius(
@@ -231,7 +226,6 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
       c.drawCircle(Offset(w * 0.70, h * 0.44), w * 0.04, _fill(0xFFE53935));
       break;
 
-    // ---------------- แดร็กคูล่า ----------------
     case SkinShape.dracula:
       c.drawPath(
         Path()
@@ -289,7 +283,6 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
       );
       break;
 
-    // ---------------- โครงกระดูก ----------------
     case SkinShape.skeleton:
       c.drawRRect(
         RRect.fromRectAndRadius(
@@ -323,7 +316,6 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
       c.drawRect(Rect.fromLTWH(w * 0.26, h * 0.82, w * 0.48, h * 0.025), tooth);
       break;
 
-    // ---------------- หมาป่า ----------------
     case SkinShape.werewolf:
       c.drawPath(
         Path()
@@ -374,7 +366,6 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
       );
       break;
 
-    // ---------------- แฟรงเกนสไตน์ ----------------
     case SkinShape.frankenstein:
       c.drawRect(Rect.fromLTWH(w * 0.1, 0, w * 0.8, h), _fill(0xFF9CCC65));
       c.drawRect(
@@ -415,9 +406,7 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
       }
       break;
 
-    // ---------------- แมวดำ ----------------
     case SkinShape.blackCat:
-      // หูสองข้าง + ด้านในสีชมพู
       c.drawPath(
         Path()
           ..moveTo(w * 0.06, h * 0.42)
@@ -450,13 +439,11 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
           ..close(),
         _fill(0xFF8D4A5E),
       );
-      // หัว
       c.drawRRect(
         RRect.fromRectAndRadius(
             Rect.fromLTWH(0, h * 0.14, w, h * 0.86), Radius.circular(w * 0.3)),
         _fill(0xFF22222B),
       );
-      // ตาเขียวเหลือง รูม่านตาเป็นเส้นตั้ง
       c.drawOval(Rect.fromLTWH(w * 0.17, h * 0.4, w * 0.24, h * 0.24),
           _fill(0xFFC6FF00));
       c.drawOval(Rect.fromLTWH(w * 0.59, h * 0.4, w * 0.24, h * 0.24),
@@ -465,7 +452,6 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
           _fill(0xFF111111));
       c.drawRect(Rect.fromLTWH(w * 0.705, h * 0.42, w * 0.035, h * 0.2),
           _fill(0xFF111111));
-      // จมูก
       c.drawPath(
         Path()
           ..moveTo(w * 0.44, h * 0.68)
@@ -474,12 +460,10 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
           ..close(),
         _fill(0xFFFF8A80),
       );
-      // ปากรูปตัว w เล็กๆ
       final mouth = _stroke(0xFF8D8D99, 1.4);
       c.drawLine(Offset(w * 0.5, h * 0.76), Offset(w * 0.5, h * 0.82), mouth);
       c.drawLine(Offset(w * 0.5, h * 0.82), Offset(w * 0.42, h * 0.86), mouth);
       c.drawLine(Offset(w * 0.5, h * 0.82), Offset(w * 0.58, h * 0.86), mouth);
-      // หนวด
       final whisker = _stroke(0xFFB0B0BC, 1.2);
       c.drawLine(Offset(0, h * 0.7), Offset(w * 0.3, h * 0.74), whisker);
       c.drawLine(Offset(0, h * 0.82), Offset(w * 0.3, h * 0.79), whisker);
@@ -487,21 +471,16 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
       c.drawLine(Offset(w, h * 0.82), Offset(w * 0.7, h * 0.79), whisker);
       break;
 
-    // ---------------- แจ็กโอแลนเทิร์น ----------------
     case SkinShape.jackOLantern:
-      // ก้านสีเขียว
       c.drawRect(Rect.fromLTWH(w * 0.42, 0, w * 0.16, h * 0.18),
           _fill(0xFF33691E));
       c.drawRect(Rect.fromLTWH(w * 0.5, 0, w * 0.2, h * 0.08),
           _fill(0xFF558B2F));
-      // ลำตัวสีส้มเข้ม + รอยเส้นฟักทอง
       c.drawOval(Rect.fromLTWH(0, h * 0.1, w, h * 0.9), _fill(0xFFE65100));
       final rib = _stroke(0xFFBF360C, 2);
       c.drawOval(Rect.fromLTWH(w * 0.2, h * 0.1, w * 0.6, h * 0.9), rib);
       c.drawOval(Rect.fromLTWH(w * 0.38, h * 0.1, w * 0.24, h * 0.9), rib);
-      // แสงเทียนในฟักทอง
       c.drawCircle(Offset(w * 0.5, h * 0.6), w * 0.34, _fill(0x33FFEB3B));
-      // ตาสามเหลี่ยมเรืองแสง
       final glow = _fill(0xFFFFEE58);
       c.drawPath(
         Path()
@@ -519,7 +498,6 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
           ..close(),
         glow,
       );
-      // ปากยิ้มฟันเฟือง
       c.drawPath(
         Path()
           ..moveTo(w * 0.2, h * 0.6)
@@ -536,12 +514,9 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
       );
       break;
 
-    // ---------------- Jester (ตัวตลกต้นฉบับ) ----------------
     case SkinShape.jester:
-      // หน้า
       c.drawRect(Rect.fromLTWH(w * 0.12, h * 0.34, w * 0.76, h * 0.66),
           _fill(0xFFF6E7D0));
-      // หมวกสองแฉก เขียวอมฟ้า กับ ทอง
       c.drawPath(
         Path()
           ..moveTo(w * 0.1, h * 0.4)
@@ -560,16 +535,12 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
           ..close(),
         _fill(0xFFFFB300),
       );
-      // แถบหมวก
       c.drawRect(Rect.fromLTWH(w * 0.08, h * 0.36, w * 0.84, h * 0.08),
           _fill(0xFF263238));
-      // กระดิ่ง
       c.drawCircle(Offset(w * 0.04, h * 0.08), w * 0.06, _fill(0xFFFFE082));
       c.drawCircle(Offset(w * 0.96, h * 0.08), w * 0.06, _fill(0xFFFFE082));
-      // ตา
       c.drawCircle(Offset(w * 0.36, h * 0.58), w * 0.06, _fill(0xFF263238));
       c.drawCircle(Offset(w * 0.64, h * 0.58), w * 0.06, _fill(0xFF263238));
-      // ลายข้าวหลามตัดใต้ตา
       c.drawPath(
         Path()
           ..moveTo(w * 0.28, h * 0.68)
@@ -588,7 +559,6 @@ void paintSkin(Canvas c, double w, double h, SkinDef skin) {
           ..close(),
         _fill(0xFFFFB300),
       );
-      // ยิ้ม
       c.drawArc(
         Rect.fromCenter(
             center: Offset(w * 0.5, h * 0.72), width: w * 0.36, height: h * 0.22),
