@@ -55,7 +55,7 @@ class ScrollingLines extends Component {
   void _build(double w, double h) {
     _w = w;
     _h = h;
-    _ps = (h / 90).floorToDouble().clamp(3.0, 8.0);
+    _ps = (min(w, h) / 80).floorToDouble().clamp(3.0, 8.0);
     final cols = (w / _ps).ceil() + 1;
     final rows = (h / _ps).ceil() + 1;
     _tileW = cols * _ps;
@@ -83,7 +83,7 @@ class ScrollingLines extends Component {
       // พระจันทร์
       final cx = (cols * 0.72).round();
       final cy = (rows * 0.28).round();
-      final r = (rows * 0.14).round().clamp(8, 16);
+      final r = (min(cols, rows) * 0.14).round().clamp(8, 16);
       p.disc(cx, cy, r + 6, const Color(0x1AFF1A1A));
       p.disc(cx, cy, r + 3, const Color(0x33FF1A1A));
       p.disc(cx, cy, r, const Color(0xFFC62828));
